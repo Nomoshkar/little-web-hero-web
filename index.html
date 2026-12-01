@@ -20,11 +20,11 @@
   <link rel="preload" href="assets/characters/Locomotion.glb" as="fetch" crossorigin />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffd23f' stroke='%23e8a013' stroke-width='1' d='M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z'/%3E%3C/svg%3E" />
-  <script type="module" crossorigin src="./assets/index-DY6OIBRY.js"></script>
+  <script type="module" crossorigin src="./assets/index-DQmaye0C.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/three-DSc3PmBz.js">
-  <link rel="modulepreload" crossorigin href="./assets/reef-OCYutSyV.js">
-  <link rel="modulepreload" crossorigin href="./assets/vehicle-CH_8RDaz.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-Bs0U6XcF.css">
+  <link rel="modulepreload" crossorigin href="./assets/reef-BCPJb12v.js">
+  <link rel="modulepreload" crossorigin href="./assets/vehicle-ClAHOEkJ.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-DqhYuqbJ.css">
 </head>
 <body>
   <!-- ============ Pre-boot performance setup ============ -->
@@ -159,14 +159,14 @@
       <div id="chips">
         <div class="chip star" id="star-chip" title="Stars collected" aria-label="Stars collected"><span class="icon">&#11088;</span><span id="star-count">0</span></div>
         <div class="chip ring" id="ring-chip" title="Rings this lap" aria-label="Rings this lap"><span class="icon">&#128171;</span><span id="ring-count">0/8</span></div>
-        <div class="chip mission" id="mission-chip" title="Missions complete" aria-label="Missions complete"><span class="icon">&#127942;</span><span id="mission-count">0/45</span></div>
+        <button class="chip mission" id="mission-chip" type="button" title="Mission Journal (J)" aria-label="Open Mission Journal" aria-haspopup="dialog" aria-expanded="false"><span class="icon">&#127942;</span><span id="mission-count">0/81</span></button>
         <div class="chip lap" id="lap-chip" title="Ring laps complete" aria-label="Ring laps complete"><span class="icon">&#127936;</span><span id="lap-count">0</span></div>
         <button class="chip passport" id="passport-chip" type="button" title="Harbor Passport (B)" aria-label="Open Harbor Passport" aria-haspopup="dialog" aria-expanded="false"><span class="icon">&#128194;</span><span id="passport-count">0/29</span></button>
       </div>
       <div id="objective" class="pill" aria-live="polite">&#128073; <span id="objective-text">Collect sparkling stars!</span></div>
       <div id="quests" class="hidden"></div>
       <div id="mission-tracker">
-        <div id="mission-tracker-head"><span>&#127919; Missions</span><span id="mission-progress" aria-live="polite">0/45</span><button id="mission-toggle" type="button" class="mt-toggle" aria-label="Collapse mission list" aria-expanded="true" title="Collapse mission list">&#9662;</button></div>
+        <div id="mission-tracker-head"><span>&#127919; Missions</span><span id="mission-progress" aria-live="polite">0/81</span><button id="mission-toggle" type="button" class="mt-toggle" aria-label="Collapse mission list" aria-expanded="true" title="Collapse mission list">&#9662;</button></div>
         <div id="mission-list"></div>
       </div>
       <div id="minimap-wrap">
@@ -296,10 +296,11 @@
       <div class="panel">
         <h2 id="pause-title">&#9208; Paused</h2>
         <p class="tip">Tip: hold <b>SPACE</b> / <b>SWING</b> to fly — walk into any wall to climb it!</p>
-        <div id="pause-stats">&#11088; 0 stars &bull; &#127941; 0/45 missions</div>
+        <div id="pause-stats">&#11088; 0 stars &bull; &#127941; 0/81 missions</div>
         <button id="resume-btn" class="btn green">&#9654; Keep Playing</button>
         <div class="panel-row">
           <button id="passport-btn-pause" class="btn yellow small" aria-label="Open Harbor Passport" aria-haspopup="dialog" aria-expanded="false">&#128194; Passport</button>
+          <button id="missions-btn-pause" class="btn blue small" aria-label="Open Mission Journal" aria-haspopup="dialog" aria-expanded="false">&#127941; Missions</button>
           <button id="photo-btn-pause" class="btn blue small" aria-label="Open city photo mode">&#128247; Photo</button>
           <button id="howto-btn-pause" class="btn blue small">&#127918; How to Play</button>
           <button id="settings-btn-pause" class="btn yellow small">&#9881; Settings</button>
@@ -337,13 +338,31 @@
       </div>
     </div>
 
+    <!-- ============ Mission Journal ============ -->
+    <div id="mission-panel" class="overlay mission-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="mission-panel-title">
+      <div class="panel mission-panel-inner">
+        <div id="mission-panel-head">
+          <div>
+            <h2 id="mission-panel-title">&#127919; Mission Journal</h2>
+            <p id="mission-panel-summary" class="tip" aria-live="polite">Choose up to three adventures and follow the waypoint.</p>
+          </div>
+          <button id="mission-panel-close" class="btn blue small" type="button" aria-label="Close Mission Journal">&#10006; Close</button>
+        </div>
+        <div id="mission-panel-progress" role="progressbar" aria-valuemin="0" aria-valuemax="81" aria-valuenow="0" aria-label="Mission progress"><i id="mission-panel-progress-fill"></i></div>
+        <div id="mission-active-strip" aria-label="Active missions"></div>
+        <p id="mission-panel-status" class="tip" role="status" aria-live="polite"></p>
+        <div id="mission-tabs" role="tablist" aria-label="Mission chapters"></div>
+        <div id="mission-catalog" role="list"></div>
+      </div>
+    </div>
+
     <!-- ============ Start screen ============ -->
     <div id="menu" class="overlay">
       <div id="menu-inner">
         <h1 id="title"><span class="c1">LITTLE</span> <span class="c2">WEB</span> <span class="c3">HERO</span></h1>
         <p id="tagline">Swing, fly, and be kind! &#127983;</p>
         <div id="profile-strip" aria-label="Adventure progress">
-          <div class="pstat"><b id="p-missions">0/45</b><span>Missions</span></div>
+          <div class="pstat"><b id="p-missions">0/81</b><span>Missions</span></div>
           <div class="pstat"><b id="p-stars">0</b><span>Best stars</span></div>
           <div class="pstat"><b id="p-time">0m</b><span>Play time</span></div>
           <div class="pstat"><b id="p-passport">0/29</b><span>Passport</span></div>
@@ -369,7 +388,7 @@
           <div class="card"><div class="emoji">&#127891;</div><div class="card-title">Heroes</div><div>Pick Spidey, Spin, Ghosty or Blackcat in <b>Dress Up</b> — every hero has their own costume wardrobe!</div></div>
           <div class="card"><div class="emoji">&#128173;</div><div class="card-title">Help</div><div>Follow the mission list and the little city map. Press <b>R</b> or the &#127968; button to pop back to a safe spot.</div></div>
         </div>
-        <p id="menu-foot">&#127937; 45 missions &bull; &#128046; zoo &bull; &#127963; city hall &bull; &#127912; art museum &bull; &#128664; drive the city &bull; &#127983; 4 heroes &bull; 3 HQ minigames!<br><span id="asset-credit">3D characters: Quaternius &bull; traffic: Kenney &bull; animals: Gobkit (CC0 1.0)</span></p>
+        <p id="menu-foot">&#127937; 81 missions &bull; &#128046; zoo &bull; &#127963; city hall &bull; &#127912; art museum &bull; &#128664; drive the city &bull; &#127983; 4 heroes &bull; 3 HQ minigames!<br><span id="asset-credit">3D characters: Quaternius &bull; traffic: Kenney &bull; animals: Gobkit (CC0 1.0)</span></p>
       </div>
     </div>
 
@@ -510,7 +529,7 @@
           <div class="howto-card"><b>&#129327; Dive</b><span><kbd>WASD</kbd> swim, <kbd>SPACE</kbd> rise, <kbd>SHIFT</kbd> dive. Use Sonar, Lamp, Journal, Map and Photo tools.</span></div>
           <div class="howto-card"><b>&#127968; Safe spot</b><span>Press <kbd>R</kbd> / <kbd>Y</kbd> to fly back to a friendly rooftop or your dive entry.</span></div>
           <div class="howto-card"><b>&#9208; Pause</b><span><kbd>ESC</kbd> / <kbd>P</kbd> / <kbd>START</kbd>. <kbd>H</kbd> opens this help.</span></div>
-          <div class="howto-card"><b>&#9889; Extras</b><span><kbd>M</kbd> mute, <kbd>N</kbd> day/night, <kbd>B</kbd> Harbor Passport. Pause &#8594; quick travel.</span></div>
+          <div class="howto-card"><b>&#9889; Extras</b><span><kbd>M</kbd> mute, <kbd>N</kbd> day/night, <kbd>B</kbd> Harbor Passport, <kbd>J</kbd> Mission Journal. Pause &#8594; quick travel.</span></div>
         </div>
         <p class="tip">Keyboard, gamepad or touch — pick whatever feels best! Press <kbd>F</kbd> for fullscreen, <kbd>M</kbd> to mute, or <kbd>N</kbd> for day/night.</p>
         <button id="howto-close" class="btn green">&#128077; Got it!</button>
