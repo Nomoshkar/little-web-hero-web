@@ -20,11 +20,11 @@
   <link rel="preload" href="assets/characters/Locomotion.glb" as="fetch" crossorigin />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffd23f' stroke='%23e8a013' stroke-width='1' d='M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z'/%3E%3C/svg%3E" />
-  <script type="module" crossorigin src="./assets/index-DQmaye0C.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/three-DSc3PmBz.js">
-  <link rel="modulepreload" crossorigin href="./assets/reef-BCPJb12v.js">
-  <link rel="modulepreload" crossorigin href="./assets/vehicle-ClAHOEkJ.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-DqhYuqbJ.css">
+  <script type="module" crossorigin src="./assets/index-CmWtjyDE.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-CtoB8zg3.js">
+  <link rel="modulepreload" crossorigin href="./assets/reef-BT_QMXYh.js">
+  <link rel="modulepreload" crossorigin href="./assets/vehicle-BAwVzvHZ.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-CzHYBaRC.css">
 </head>
 <body>
   <!-- ============ Pre-boot performance setup ============ -->
@@ -349,6 +349,21 @@
           <button id="mission-panel-close" class="btn blue small" type="button" aria-label="Close Mission Journal">&#10006; Close</button>
         </div>
         <div id="mission-panel-progress" role="progressbar" aria-valuemin="0" aria-valuemax="81" aria-valuenow="0" aria-label="Mission progress"><i id="mission-panel-progress-fill"></i></div>
+        <div id="mission-panel-stats" class="mstatrow" aria-label="Mission totals"></div>
+        <div id="mission-toolbar">
+          <div class="msearch">
+            <span class="msearch-icon" aria-hidden="true">&#128269;</span>
+            <input id="mission-search" type="search" maxlength="60" autocomplete="off" placeholder="Search missions, givers or places" aria-label="Search missions">
+            <button id="mission-search-clear" class="msearch-clear hidden" type="button" aria-label="Clear search">&#10006;</button>
+          </div>
+          <div id="mission-filters" role="group" aria-label="Filter missions">
+            <button type="button" class="mfilter selected" data-mission-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="mfilter" data-mission-filter="ready" aria-pressed="false">Ready</button>
+            <button type="button" class="mfilter" data-mission-filter="active" aria-pressed="false">Active</button>
+            <button type="button" class="mfilter" data-mission-filter="completed" aria-pressed="false">Done</button>
+          </div>
+        </div>
+        <button id="mission-next" class="mnext hidden" type="button"></button>
         <div id="mission-active-strip" aria-label="Active missions"></div>
         <p id="mission-panel-status" class="tip" role="status" aria-live="polite"></p>
         <div id="mission-tabs" role="tablist" aria-label="Mission chapters"></div>
