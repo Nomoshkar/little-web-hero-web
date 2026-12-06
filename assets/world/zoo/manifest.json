@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "kind": "zoo-hero-animals",
+  "generated": "2026-12-06",
+  "pipeline": "Flux 2 Klein reference -> Trellis 2 image-to-3D -> local GLB (vertex-colour bake)",
+  "animals": [
+    {
+      "id": "alligator",
+      "file": "alligator.glb",
+      "biome": "bayou",
+      "tris": 6000
+    },
+    {
+      "id": "heron",
+      "file": "heron.glb",
+      "biome": "bayou",
+      "tris": 8994
+    },
+    {
+      "id": "meerkat",
+      "file": "meerkat.glb",
+      "biome": "savanna",
+      "tris": 8972
+    },
+    {
+      "id": "seaturtle",
+      "file": "seaturtle.glb",
+      "biome": "ocean",
+      "tris": 9000
+    },
+    {
+      "id": "otter",
+      "file": "otter.glb",
+      "biome": "bayou",
+      "tris": 9000
+    },
+    {
+      "id": "giraffe",
+      "file": "giraffe.glb",
+      "biome": "savanna",
+      "tris": 8994
+    },
+    {
+      "id": "elephant",
+      "file": "elephant.glb",
+      "biome": "savanna",
+      "tris": 9000
+    },
+    {
+      "id": "lion",
+      "file": "lion.glb",
+      "biome": "savanna",
+      "tris": 8790
+    },
+    {
+      "id": "zebra",
+      "file": "zebra.glb",
+      "biome": "savanna",
+      "tris": 8994
+    },
+    {
+      "id": "penguin",
+      "file": "penguin.glb",
+      "biome": "ocean",
+      "tris": 9000
+    },
+    {
+      "id": "seal",
+      "file": "seal.glb",
+      "biome": "ocean",
+      "tris": 9000
+    },
+    {
+      "id": "flamingo",
+      "file": "flamingo.glb",
+      "biome": "bayou",
+      "tris": 9000
+    },
+    {
+      "id": "tiger",
+      "file": "tiger.glb",
+      "biome": "hub",
+      "tris": 9000
+    },
+    {
+      "id": "peacock",
+      "file": "peacock.glb",
+      "biome": "hub",
+      "tris": 8992
+    }
+  ]
+}

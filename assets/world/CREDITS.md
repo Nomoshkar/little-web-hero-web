@@ -71,3 +71,21 @@ road shader, and `reef-sand` for the reef seabed. They were produced on this
 machine with Flux 2 Klein and `tools/build-textures.mjs` (seamless blend +
 derived roughness). No third-party texture is used; the road/beach canvas
 textures remain the fallback when a WebP is missing.
+
+## Zoo biome hero animals
+
+`zoo/` holds the 14 walk-through exhibit animals. Each is a local GLB
+produced on this machine with the same Flux 2 Klein reference -> Trellis 2
+image-to-3D pipeline as the reef props. Download node **322 Save3DAdvanced**,
+not node 246 Preview3DAdvanced (the preview is an untextured, vertex-only
+mesh). The GLBs are copied directly after gltf-transform resize to 512² and
+`npm run optimize:assets`; no Blender re-export is used.
+
+- 6 000-9 000 triangles per animal, one material, three 512² WebPs
+- 23.15 MB total under `zoo/`; base-centred and normalised by the runtime
+- prompts, seeds and reference PNGs are in `tools/gen-zoo-museum-art.mjs`,
+  `tools/gen-zoo-animals.mjs` and the gitignored `art-source/` folder
+- the shipped Gobkit rigs remain the fallback for the eight original
+  species, and every new species has a small procedural silhouette
+
+No third-party model, texture or service contributes to these files.
