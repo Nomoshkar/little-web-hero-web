@@ -56,6 +56,33 @@
       "footprint": 1.2,
       "tris": 1191,
       "texture": 512
+    },
+    {
+      "id": "wreck-crate",
+      "file": "assets/world/reef/wreck-crate.glb",
+      "kind": "wreck",
+      "height": 0.75,
+      "footprint": 0.8,
+      "tris": 1186,
+      "texture": 512
+    },
+    {
+      "id": "wreck-porthole",
+      "file": "assets/world/reef/wreck-porthole.glb",
+      "kind": "wreck",
+      "height": 0.85,
+      "footprint": 1.0,
+      "tris": 1200,
+      "texture": 512
+    },
+    {
+      "id": "wreck-figurehead",
+      "file": "assets/world/reef/wreck-figurehead.glb",
+      "kind": "wreck",
+      "height": 1.7,
+      "footprint": 1.2,
+      "tris": 1200,
+      "texture": 512
     }
   ]
 }
