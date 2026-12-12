@@ -20,11 +20,11 @@
   <link rel="preload" href="assets/characters/Locomotion.glb" as="fetch" crossorigin />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffd23f' stroke='%23e8a013' stroke-width='1' d='M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z'/%3E%3C/svg%3E" />
-  <script type="module" crossorigin src="./assets/index-CSK9ErK4.js"></script>
+  <script type="module" crossorigin src="./assets/index-C10R-Gf_.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/three-Dk1PUcFl.js">
-  <link rel="modulepreload" crossorigin href="./assets/reef-DI6l9fn6.js">
-  <link rel="modulepreload" crossorigin href="./assets/vehicle-DhrCnlNl.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-BDfK2ODS.css">
+  <link rel="modulepreload" crossorigin href="./assets/reef-CG4jGjl7.js">
+  <link rel="modulepreload" crossorigin href="./assets/vehicle-DF5FiSSE.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-CnUq69na.css">
 </head>
 <body>
   <!-- ============ Pre-boot performance setup ============ -->
@@ -159,19 +159,35 @@
       <div id="chips">
         <div class="chip star" id="star-chip" title="Stars collected" aria-label="Stars collected"><span class="icon">&#11088;</span><span id="star-count">0</span></div>
         <div class="chip ring" id="ring-chip" title="Rings this lap" aria-label="Rings this lap"><span class="icon">&#128171;</span><span id="ring-count">0/8</span></div>
-        <button class="chip mission" id="mission-chip" type="button" title="Mission Journal (J)" aria-label="Open Mission Journal" aria-haspopup="dialog" aria-expanded="false"><span class="icon">&#127942;</span><span id="mission-count">0/81</span></button>
+        <button class="chip mission" id="mission-chip" type="button" title="Mission Journal (J)" aria-label="Open Mission Journal" aria-haspopup="dialog" aria-expanded="false"><span class="icon">&#127942;</span><span id="mission-count">0/96</span></button>
         <div class="chip lap" id="lap-chip" title="Ring laps complete" aria-label="Ring laps complete"><span class="icon">&#127936;</span><span id="lap-count">0</span></div>
         <button class="chip passport" id="passport-chip" type="button" title="Harbor Passport (B)" aria-label="Open Harbor Passport" aria-haspopup="dialog" aria-expanded="false"><span class="icon">&#128194;</span><span id="passport-count">0/29</span></button>
       </div>
       <div id="objective" class="pill" aria-live="polite">&#128073; <span id="objective-text">Collect sparkling stars!</span></div>
       <div id="quests" class="hidden"></div>
       <div id="mission-tracker">
-        <div id="mission-tracker-head"><span>&#127919; Missions</span><span id="mission-progress" aria-live="polite">0/81</span><button id="mission-toggle" type="button" class="mt-toggle" aria-label="Collapse mission list" aria-expanded="true" title="Collapse mission list">&#9662;</button></div>
+        <div id="mission-tracker-head"><span>&#127919; Missions</span><span id="mission-progress" aria-live="polite">0/96</span><button id="mission-toggle" type="button" class="mt-toggle" aria-label="Collapse mission list" aria-expanded="true" title="Collapse mission list">&#9662;</button></div>
         <div id="mission-list"></div>
       </div>
-      <div id="minimap-wrap">
+      <div id="minimap-wrap" title="Open the big city map (V)">
         <canvas id="minimap" width="420" height="420" aria-label="Rotating city minimap"></canvas>
         <div id="minimap-caption">CITY MAP</div>
+      </div>
+      <!-- Full city map overlay: north-up plan, every point of interest, and
+           one-tap fast travel. Open with V or by tapping the minimap. -->
+      <div id="city-map" class="hidden" role="dialog" aria-label="City map and fast travel">
+        <div class="city-map-panel">
+          <div class="city-map-head">
+            <div>
+              <div class="city-map-title">&#128506;&#65039; Sunny City Map</div>
+              <div class="city-map-where" id="city-map-where">You are in Sunny City</div>
+            </div>
+            <button type="button" id="city-map-close" class="round-btn" aria-label="Close the city map">&#10005;</button>
+          </div>
+          <canvas id="city-map-canvas" width="720" height="720" aria-label="North-up city map with points of interest"></canvas>
+          <div class="city-map-sub">Tap a place below (or a pin above) to zoom there!</div>
+          <div class="city-map-list" id="city-map-list"></div>
+        </div>
       </div>
       <div id="top-buttons">
         <div class="chip time" id="time-chip" title="Day/night cycle — nine real minutes per day"><span class="icon" id="time-icon">&#9728;</span><span id="time-label">09:00</span></div>
@@ -213,7 +229,8 @@
         <div class="drive-dial"><b id="drive-speed">0</b><span>km/h</span></div>
         <div class="drive-gear" id="drive-gear">N</div>
         <div class="drive-boost"><span>BOOST</span><div class="reef-meter"><i id="drive-boost-fill"></i></div></div>
-        <div class="drive-help" id="drive-help">W/S throttle &middot; A/D steer &middot; SHIFT boost &middot; SPACE drift &middot; E park</div>
+        <div class="drive-help" id="drive-help">W/S throttle &middot; A/D steer &middot; SHIFT boost &middot; SPACE drift &middot; E hop out here &middot; F park at HQ</div>
+        <button type="button" id="drive-park" class="drive-park" aria-label="Park the car at the HQ garage">&#127968; Park at HQ</button>
       </div>
 
       <!-- Compact transit / flight board, shown near stations, gates and piers. -->
@@ -296,7 +313,7 @@
       <div class="panel">
         <h2 id="pause-title">&#9208; Paused</h2>
         <p class="tip">Tip: hold <b>SPACE</b> / <b>SWING</b> to fly — walk into any wall to climb it!</p>
-        <div id="pause-stats">&#11088; 0 stars &bull; &#127941; 0/81 missions</div>
+        <div id="pause-stats">&#11088; 0 stars &bull; &#127941; 0/96 missions</div>
         <button id="resume-btn" class="btn green">&#9654; Keep Playing</button>
         <div class="panel-row">
           <button id="passport-btn-pause" class="btn yellow small" aria-label="Open Harbor Passport" aria-haspopup="dialog" aria-expanded="false">&#128194; Passport</button>
@@ -377,7 +394,7 @@
         <h1 id="title"><span class="c1">LITTLE</span> <span class="c2">WEB</span> <span class="c3">HERO</span></h1>
         <p id="tagline">Swing, fly, and be kind! &#127983;</p>
         <div id="profile-strip" aria-label="Adventure progress">
-          <div class="pstat"><b id="p-missions">0/81</b><span>Missions</span></div>
+          <div class="pstat"><b id="p-missions">0/96</b><span>Missions</span></div>
           <div class="pstat"><b id="p-stars">0</b><span>Best stars</span></div>
           <div class="pstat"><b id="p-time">0m</b><span>Play time</span></div>
           <div class="pstat"><b id="p-passport">0/29</b><span>Passport</span></div>
@@ -403,7 +420,7 @@
           <div class="card"><div class="emoji">&#127891;</div><div class="card-title">Heroes</div><div>Pick Spidey, Spin, Ghosty or Blackcat in <b>Dress Up</b> — every hero has their own costume wardrobe!</div></div>
           <div class="card"><div class="emoji">&#128173;</div><div class="card-title">Help</div><div>Follow the mission list and the little city map. Press <b>R</b> or the &#127968; button to pop back to a safe spot.</div></div>
         </div>
-        <p id="menu-foot">&#127937; 81 missions &bull; &#128046; zoo &bull; &#127963; city hall &bull; &#127912; art museum &bull; &#128664; drive the city &bull; &#127983; 4 heroes &bull; 3 HQ minigames!<br><span id="asset-credit">3D characters: Quaternius &bull; traffic: Kenney &bull; animals: Gobkit (CC0 1.0)</span></p>
+        <p id="menu-foot">&#127937; 96 missions &bull; &#128046; zoo &bull; &#127963; city hall &bull; &#127912; art museum &bull; &#128664; drive the city &bull; &#127983; 4 heroes &bull; 3 HQ minigames!<br><span id="asset-credit">3D characters: Quaternius &bull; traffic: Kenney &bull; animals: Gobkit (CC0 1.0)</span></p>
       </div>
     </div>
 
