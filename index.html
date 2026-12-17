@@ -20,11 +20,11 @@
   <link rel="preload" href="assets/characters/Locomotion.glb" as="fetch" crossorigin />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffd23f' stroke='%23e8a013' stroke-width='1' d='M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z'/%3E%3C/svg%3E" />
-  <script type="module" crossorigin src="./assets/index-OT6W7h59.js"></script>
+  <script type="module" crossorigin src="./assets/index-Bl1eSpE6.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/three-DtwCWH7z.js">
-  <link rel="modulepreload" crossorigin href="./assets/reef-DWn3qEJg.js">
-  <link rel="modulepreload" crossorigin href="./assets/vehicle-8ZOrA1f4.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-CnUq69na.css">
+  <link rel="modulepreload" crossorigin href="./assets/reef-DbD6ir-v.js">
+  <link rel="modulepreload" crossorigin href="./assets/vehicle-BTCv0Xac.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-CY_OTT9t.css">
 </head>
 <body>
   <!-- ============ Pre-boot performance setup ============ -->
@@ -36,7 +36,7 @@
         <div class="boot-logo" aria-hidden="true">&#128376;</div>
         <div>
           <h2 id="boot-title">Before we fly&hellip;</h2>
-          <p class="boot-sub">Pick the look that runs smoothly on this device. You can change it any time in Settings<span class="desktop-only">, and press <kbd>G</kbd> in the game for a live performance panel</span>.</p>
+          <p class="boot-sub">Pick the look that runs smoothly on this device. You can change it any time in Settings<span class="desktop-only">, and turn on a live performance panel there</span>.</p>
         </div>
       </div>
 
@@ -159,11 +159,11 @@
       <div id="chips">
         <div class="chip star" id="star-chip" title="Stars collected" aria-label="Stars collected"><span class="icon">&#11088;</span><span id="star-count">0</span></div>
         <div class="chip ring" id="ring-chip" title="Rings this lap" aria-label="Rings this lap"><span class="icon">&#128171;</span><span id="ring-count">0/8</span></div>
-        <button class="chip mission" id="mission-chip" type="button" title="Mission Journal (J)" aria-label="Open Mission Journal" aria-haspopup="dialog" aria-expanded="false"><span class="icon">&#127942;</span><span id="mission-count">0/97</span></button>
+        <button class="chip mission" id="mission-chip" type="button" title="Mission Journal (J)" aria-label="Open Mission Journal" aria-haspopup="dialog" aria-expanded="false"><span class="icon">&#127941;</span><span id="mission-count">0/97</span></button>
         <div class="chip lap" id="lap-chip" title="Ring laps complete" aria-label="Ring laps complete"><span class="icon">&#127936;</span><span id="lap-count">0</span></div>
         <button class="chip passport" id="passport-chip" type="button" title="Harbor Passport (B)" aria-label="Open Harbor Passport" aria-haspopup="dialog" aria-expanded="false"><span class="icon">&#128194;</span><span id="passport-count">0/29</span></button>
       </div>
-      <div id="objective" class="pill" aria-live="polite">&#128073; <span id="objective-text">Collect sparkling stars!</span></div>
+      <div id="objective" class="pill">&#128073; <span id="objective-text" aria-live="polite">Collect sparkling stars!</span><span id="objective-distance" aria-hidden="true"></span></div>
       <div id="quests" class="hidden"></div>
       <div id="mission-tracker">
         <div id="mission-tracker-head"><span>&#127919; Missions</span><span id="mission-progress" aria-live="polite">0/97</span><button id="mission-toggle" type="button" class="mt-toggle" aria-label="Collapse mission list" aria-expanded="true" title="Collapse mission list">&#9662;</button></div>
@@ -174,7 +174,8 @@
         <div id="minimap-caption">CITY MAP</div>
       </div>
       <!-- Full city map overlay: north-up plan, every point of interest, and
-           one-tap fast travel. Open with V or by tapping the minimap. -->
+           one-tap fast travel. Open with V, by tapping the minimap, or — on
+           touch screens, where the minimap is hidden — via #map-btn (G-028). -->
       <div id="city-map" class="hidden" role="dialog" aria-label="City map and fast travel">
         <div class="city-map-panel">
           <div class="city-map-head">
@@ -185,7 +186,7 @@
             <button type="button" id="city-map-close" class="round-btn" aria-label="Close the city map">&#10005;</button>
           </div>
           <canvas id="city-map-canvas" width="720" height="720" aria-label="North-up city map with points of interest"></canvas>
-          <div class="city-map-sub">Tap a place below (or a pin above) to zoom there!</div>
+          <div class="city-map-sub" id="city-map-sub">Tap a place below (or a pin above) to zoom there!</div>
           <div class="city-map-list" id="city-map-list"></div>
         </div>
       </div>
@@ -195,10 +196,16 @@
         <button id="daynight-btn" class="round-btn" title="Switch day / night" aria-label="Switch day / night">&#9728;</button>
         <button id="sound-btn" class="round-btn" title="Sound on/off" aria-label="Toggle sound">&#128266;</button>
         <button id="radio-btn" class="round-btn" title="Radio: off (tap for City Pop)" aria-label="Cycle radio station">&#128251;</button>
+        <button id="map-btn" class="round-btn" title="Open the city map" aria-label="Open city map">&#128506;&#65039;</button>
         <button id="pause-btn" class="round-btn" title="Pause" aria-label="Pause">&#10074;&#10074;</button>
       </div>
       <div id="hint">Hold <b>SPACE</b> to swing!</div>
-      <div id="interact" class="hidden"><span id="interact-key">E</span><span id="interact-text"></span></div>
+      <!-- G-083: #interact-text is a polite+atomic live region so walking up
+           to a door/NPC/zone spot announces the prompt (setInteract writes it
+           only on change). The key badge is aria-hidden decoration: the label
+           carries the action verb, so the announcement reads sensibly on
+           touch too, where the badge is display:none. See setInteract. -->
+      <div id="interact" class="hidden"><span id="interact-key" aria-hidden="true">E</span><span id="interact-text" aria-live="polite" aria-atomic="true"></span></div>
 
       <!-- Dive instruments replace the city tracker while the hero is in the reef. -->
       <div id="reef-hud" class="hidden" aria-live="off">
@@ -230,7 +237,7 @@
         <div class="drive-dial"><b id="drive-speed">0</b><span>km/h</span></div>
         <div class="drive-gear" id="drive-gear">N</div>
         <div class="drive-boost"><span>BOOST</span><div class="reef-meter"><i id="drive-boost-fill"></i></div></div>
-        <div class="drive-help" id="drive-help">W/S throttle &middot; A/D steer &middot; SHIFT boost &middot; SPACE drift &middot; E hop out here &middot; F park at HQ</div>
+        <div class="drive-help" id="drive-help">W/S throttle &middot; A/D steer &middot; SHIFT boost &middot; SPACE handbrake &middot; E hop out &middot; F park</div>
         <button type="button" id="drive-park" class="drive-park" aria-label="Park the car at the HQ garage">&#127968; Park at HQ</button>
       </div>
 
@@ -245,9 +252,9 @@
            never show a steering ball or SWING button floating over them. -->
       <div id="touch-ui" class="hidden">
         <div id="joy-base" role="group" aria-label="Steering"><div id="joy-knob"></div></div>
-        <div id="btn-boost" role="button" aria-label="Boost"><span>&#9889;</span>BOOST</div>
-        <div id="btn-swing" role="button" aria-label="Swing"><span>&#127983;</span>SWING</div>
-        <div id="btn-help" role="button" aria-label="Back to a safe spot" title="Back to a safe spot">&#127968;</div>
+        <button type="button" id="btn-boost" aria-label="Boost"><span>&#9889;</span>BOOST</button>
+        <button type="button" id="btn-swing" aria-label="Swing"><span>&#127983;</span>SWING</button>
+        <button type="button" id="btn-help" aria-label="Back to a safe spot" title="Back to a safe spot">&#127968;</button>
       </div>
     </div>
 
@@ -261,10 +268,10 @@
     <div id="popups"></div>
 
     <!-- ============ Dress-up / character screen ============ -->
-    <div id="dressup" class="overlay dressup hidden">
+    <div id="dressup" class="overlay dressup hidden" role="dialog" aria-modal="true" aria-labelledby="dressup-title">
       <div id="dressup-panel">
         <div class="du-col du-col-hero">
-          <h2>&#129485; Dress Up Your Hero!</h2>
+          <h2 id="dressup-title">&#129485; Dress Up Your Hero!</h2>
           <div id="characters" role="group" aria-label="Choose a hero"></div>
           <div id="costume-name" aria-live="polite">Spidey Classic</div>
         </div>
@@ -283,13 +290,19 @@
     </div>
 
     <!-- ============ Minigame overlay (Hero HQ) ============ -->
-    <div id="minigame" class="overlay hidden">
-      <div id="mg-panel">
+    <div id="minigame" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="mg-title">
+      <div id="mg-panel" tabindex="-1">
         <div id="mg-head">
           <h2 id="mg-title"></h2>
           <button id="mg-close" class="btn blue small">&#10006; Close</button>
         </div>
-        <div id="mg-sub"></div>
+        <!-- G-032: #mg-sub is the shared live feedback/status line for both
+             shell owners (minigames.js + interiorActivities.js, whose
+             .ia-feedback lines are likewise polite+atomic). Its writers are
+             on-event or change-guarded — never per-frame — so polite here
+             announces action/state feedback without tick spam; per-frame
+             counters live on visual-only nodes elsewhere. See setSub. -->
+        <div id="mg-sub" aria-live="polite" aria-atomic="true"></div>
         <div id="mg-body"></div>
       </div>
     </div>
@@ -421,7 +434,7 @@
           <div class="card"><div class="emoji">&#127891;</div><div class="card-title">Heroes</div><div>Pick Spidey, Spin, Ghosty or Blackcat in <b>Dress Up</b> — every hero has their own costume wardrobe!</div></div>
           <div class="card"><div class="emoji">&#128173;</div><div class="card-title">Help</div><div>Follow the mission list and the little city map. Press <b>R</b> or the &#127968; button to pop back to a safe spot.</div></div>
         </div>
-        <p id="menu-foot">&#127937; 97 missions &bull; &#128046; zoo &bull; &#127963; city hall &bull; &#127912; art museum &bull; &#128664; drive the city &bull; &#127983; 4 heroes &bull; 3 HQ minigames!<br><span id="asset-credit">3D characters: Quaternius &bull; traffic: Kenney &bull; animals: Gobkit (CC0 1.0)</span></p>
+        <p id="menu-foot">&#127937; 97 missions &bull; &#128046; zoo &bull; &#127963; city hall &bull; &#127912; art museum &bull; &#128664; drive the city &bull; &#127983; 4 heroes &bull; <span id="menu-hq-minigames">6</span> HQ minigames!<br><span id="asset-credit">3D characters: Quaternius &bull; traffic: Kenney &bull; animals: Gobkit (CC0 1.0)</span></p>
       </div>
     </div>
 
@@ -490,7 +503,7 @@
             <input id="render-scale" type="range" min="50" max="125" step="5" value="85" aria-label="Render scale" />
             <span id="render-scale-label" class="setting-value">85%</span>
           </div>
-          <div class="setting-hint">Lower picture detail first if the game stutters. Screen reflections are the most expensive pass. Press <b>G</b> for live FPS and draw-call stats.</div>
+          <div class="setting-hint" id="perf-settings-hint">Lower picture detail first if the game stutters. Screen reflections are the most expensive pass. The Performance panel toggle below shows live FPS and draw-call stats.</div>
           <div class="setting-row">
             <label for="crowd-density">Crowd</label>
             <input id="crowd-density" type="range" min="50" max="200" step="5" value="200" aria-label="Crowd density" />
@@ -499,7 +512,7 @@
           <div class="setting-hint">More people makes the city busier; lower it if the game slows down.</div>
           <div class="setting-row">
             <span class="setting-label">Performance panel</span>
-            <button id="perf-hud-btn" class="toggle-btn" aria-pressed="false">Off (G)</button>
+            <button id="perf-hud-btn" class="toggle-btn" aria-pressed="false">Off</button>
           </div>
           <div class="setting-row">
             <span class="setting-label">Setup screen on startup</span>
@@ -562,20 +575,20 @@
       <div class="panel howto-panel">
         <h2 id="howto-title">&#127918; How to Play</h2>
         <div class="howto-grid">
-          <div class="howto-card"><b>&#127983; Swing</b><span>Hold <kbd>SPACE</kbd> / <kbd>A</kbd> / <kbd>RT</kbd>, or the big red touch button.</span></div>
-          <div class="howto-card"><b>&#127923; Move</b><span><kbd>WASD</kbd> / arrows, left stick, or the steering ball.</span></div>
-          <div class="howto-card"><b>&#9889; Boost</b><span>Hold <kbd>SHIFT</kbd> / <kbd>X</kbd> / <kbd>LT</kbd> to zoom and glide.</span></div>
-          <div class="howto-card"><b>&#128377; Climb</b><span>Walk into a building to crawl up it. Press swing to leap off.</span></div>
-          <div class="howto-card"><b>&#128421; Interact</b><span>Press <kbd>E</kbd> / <kbd>B</kbd> at glowing doors, stations and friends.</span></div>
-          <div class="howto-card"><b>&#128260; Camera</b><span>Mouse wheel, pinch, <kbd>[</kbd> / <kbd>]</kbd>, or <kbd>LB</kbd> / <kbd>RB</kbd> to zoom. Drag the view while standing still to look around.</span></div>
-          <div class="howto-card"><b>&#128247; Photo</b><span>Press <kbd>C</kbd>, or use Photo Mode in the pause/menu cards. Drag to orbit, scroll to zoom, capture straight to a PNG.</span></div>
-          <div class="howto-card"><b>&#128663; Drive</b><span><kbd>W/S</kbd> throttle and brake, <kbd>A/D</kbd> steer, <kbd>SHIFT</kbd> boost, <kbd>SPACE</kbd> handbrake, <kbd>E</kbd> park.</span></div>
-          <div class="howto-card"><b>&#129327; Dive</b><span><kbd>WASD</kbd> swim, <kbd>SPACE</kbd> rise, <kbd>SHIFT</kbd> dive. Use Sonar, Lamp, Journal, Map and Photo tools.</span></div>
-          <div class="howto-card"><b>&#127968; Safe spot</b><span>Press <kbd>R</kbd> / <kbd>Y</kbd> to fly back to a friendly rooftop or your dive entry.</span></div>
-          <div class="howto-card"><b>&#9208; Pause</b><span><kbd>ESC</kbd> / <kbd>P</kbd> / <kbd>START</kbd>. <kbd>H</kbd> opens this help.</span></div>
-          <div class="howto-card"><b>&#9889; Extras</b><span><kbd>M</kbd> mute, <kbd>N</kbd> day/night, <kbd>B</kbd> Harbor Passport, <kbd>J</kbd> Mission Journal. Pause &#8594; quick travel.</span></div>
+          <div class="howto-card"><b>&#127983; Swing</b><span><span class="desktop-only">Hold <kbd>SPACE</kbd> / <kbd>A</kbd> / <kbd>RT</kbd>, or the big red touch button.</span><span class="touch-only">Hold the big red <b>SWING</b> button.</span></span></div>
+          <div class="howto-card"><b>&#127923; Move</b><span><span class="desktop-only"><kbd>WASD</kbd> / arrows, left stick, or the steering ball.</span><span class="touch-only">Push the steering ball to move.</span></span></div>
+          <div class="howto-card"><b>&#9889; Boost</b><span><span class="desktop-only">Hold <kbd>SHIFT</kbd> / <kbd>X</kbd> / <kbd>LT</kbd> to zoom and glide.</span><span class="touch-only">Hold the <b>BOOST</b> button to zoom and glide.</span></span></div>
+          <div class="howto-card"><b>&#128377; Climb</b><span>Walk into a building to crawl up it. <span class="desktop-only">Press swing to leap off.</span><span class="touch-only">Hold <b>SWING</b> to leap off.</span></span></div>
+          <div class="howto-card"><b>&#128421; Interact</b><span><span class="desktop-only">Press <kbd>E</kbd> / <kbd>B</kbd> at glowing doors, stations and friends.</span><span class="touch-only">Tap the glowing prompt at doors, stations and friends.</span></span></div>
+          <div class="howto-card"><b>&#128260; Camera</b><span><span class="desktop-only">Mouse wheel, pinch, <kbd>[</kbd> / <kbd>]</kbd>, or <kbd>LB</kbd> / <kbd>RB</kbd> to zoom.</span><span class="touch-only">Pinch to zoom.</span> Drag the view while standing still to look around.</span></div>
+          <div class="howto-card"><b>&#128247; Photo</b><span><span class="desktop-only">Press <kbd>C</kbd>, or use Photo Mode in the pause/menu cards.</span><span class="touch-only">Use the <b>Photo</b> button in the pause/menu cards.</span> <span class="desktop-only">Drag to orbit, scroll to zoom, capture straight to a PNG.</span><span class="touch-only">Drag to orbit, then tap <b>Capture</b> to save a PNG.</span></span></div>
+          <div class="howto-card"><b>&#128663; Drive</b><span><span class="desktop-only"><kbd>W/S</kbd> throttle and brake, <kbd>A/D</kbd> steer, <kbd>SHIFT</kbd> boost, <kbd>SPACE</kbd> handbrake, <kbd>E</kbd> / <kbd>B</kbd> hop out, <kbd>F</kbd> / <kbd>Back</kbd> park.</span><span class="touch-only">Steer with the ball &middot; BRAKE button &middot; BOOST &middot; tap the prompt to hop out.</span></span></div>
+          <div class="howto-card"><b>&#129327; Dive</b><span><span class="desktop-only"><kbd>WASD</kbd> swim, <kbd>SPACE</kbd> rise, <kbd>SHIFT</kbd> dive.</span><span class="touch-only">Steer with the ball, hold <b>UP</b> to rise and <b>DOWN</b> to dive &mdash; tap glowing prompts.</span> Use Sonar, Lamp, Journal, Map and Photo tools.</span></div>
+          <div class="howto-card"><b>&#127968; Safe spot</b><span><span class="desktop-only">Press <kbd>R</kbd> / <kbd>Y</kbd> to fly back to a friendly rooftop or your dive entry.</span><span class="touch-only">Tap the &#127968; button to fly back to a friendly rooftop or your dive entry.</span></span></div>
+          <div class="howto-card"><b>&#9208; Pause</b><span><span class="desktop-only"><kbd>ESC</kbd> / <kbd>P</kbd> / <kbd>START</kbd>. <kbd>H</kbd> opens this help.</span><span class="touch-only">Tap the &#10074;&#10074; pause button. How to Play is in the pause menu.</span></span></div>
+          <div class="howto-card"><b>&#9889; Extras</b><span><span class="desktop-only"><kbd>M</kbd> mute, <kbd>N</kbd> day/night, <kbd>B</kbd> Harbor Passport, <kbd>J</kbd> Mission Journal.</span><span class="touch-only">Tap &#128266; for mute, &#9728; for day/night, and the Passport and Missions chips for the Harbor Passport and Mission Journal.</span> Pause &#8594; quick travel.</span></div>
         </div>
-        <p class="tip">Keyboard, gamepad or touch — pick whatever feels best! Press <kbd>F</kbd> for fullscreen, <kbd>M</kbd> to mute, or <kbd>N</kbd> for day/night.</p>
+        <p class="tip">Keyboard, gamepad or touch — pick whatever feels best! <span class="desktop-only">Press <kbd>F</kbd> for fullscreen, <kbd>M</kbd> to mute, or <kbd>N</kbd> for day/night.</span><span class="touch-only">Tap &#9974; for fullscreen, &#128266; to mute, or &#9728; for day/night.</span></p>
         <button id="howto-close" class="btn green">&#128077; Got it!</button>
       </div>
     </div>
